@@ -23,6 +23,7 @@
   <p>Creates <code>BRANCH</code> at the current commit and checks it out in the new <code>PATH</code>. Uncommitted edits aren't copied. <a href="../lessons/0002-create-and-inspect.html">Practice in lesson 02</a> · <a href="https://git-scm.com/docs/git-worktree#_options">Source: Git worktree options ↗</a></p>
   <h2>Parallel-agent rule of thumb</h2>
   <p>Use a separate worktree and branch per agent. A separate worktree does not isolate shared Git data or external services. Commits must be deliberately incorporated into another branch.</p>
+  <p>Before starting an agent in a Rex terminal, check its directory with <code>pwd</code> and branch with <code>git status --short --branch</code>. <a href="../lessons/0004-worktrees-in-rex.html">Practice in lesson 04</a>.</p>
   <h2>Where Worktrunk fits</h2>
   <p><code>wt</code> manages Git worktrees with convenience commands. Git itself provides the underlying worktree capability. <a href="https://worktrunk.dev/">Source: Worktrunk ↗</a></p>
   <p><code>wt switch --create BRANCH</code> creates a branch and worktree; by default the branch starts at the default branch. Use <code>--base @</code> to start from the current checkout instead. <a href="../lessons/0003-create-with-worktrunk.html">Practice in lesson 03</a> · <a href="https://worktrunk.dev/switch/">Source: Worktrunk switch ↗</a></p>

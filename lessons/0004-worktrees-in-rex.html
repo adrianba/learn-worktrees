@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Give Rex terminals separate worktrees</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="0003-create-with-worktrunk.html">← Lesson 03</a> · <a href="../reference/0001-worktree-basics.html">Quick reference</a></nav>
+  <p class="eyebrow">Lesson 04 · About 7 minutes</p>
+  <h1>Give Rex terminals separate worktrees</h1>
+  <p class="lead">Practice the handoff: one terminal, one working directory, one branch.</p>
+
+  <h2>The assignment</h2>
+  <p>Rex can start terminals in a chosen directory; Git worktrees provide the separate directories. The optional rex-worktrunk plugin can connect those steps, but it isn't needed for this exercise. <a href="https://www.superlogical.com/rex/docs/reference/cli#common-commands">Rex: terminal directories ↗</a> · <a href="https://git-scm.com/docs/git-worktree">Git: worktrees ↗</a> · <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/README.md">Plugin documentation ↗</a></p>
+  <div class="diagram" role="img" aria-label="Rex terminal A uses worktree A and branch practice/agent-a; terminal B uses worktree B and branch practice/agent-b.">Rex terminal A  →  worktree A  →  practice/agent-a
+Rex terminal B  →  worktree B  →  practice/agent-b</div>
+  <p>Keep this as a directory check: you don't need to start agents or change files yet. If your Rex setup uses multiple hosts, make sure both terminals run on the host that has this repository; a pane's client location doesn't establish its terminal's host. <a href="https://www.superlogical.com/rex/docs/reference/cli#common-commands">Rex: host selection ↗</a></p>
+
+  <h2>Make two worktrees</h2>
+  <p>In a terminal at the root of <code>learn-worktrees</code>, run:</p>
+  <pre><code>wt switch --create --base @ --path ../learn-worktrees-agent-a --no-cd --no-hooks practice/agent-a
+wt switch --create --base @ --path ../learn-worktrees-agent-b --no-cd --no-hooks practice/agent-b
+git worktree list</code></pre>
+  <p>The list should show your original worktree plus both practice worktrees. Both new branches start at your current commit. We use explicit paths and skip hooks for predictable practice. <a href="https://worktrunk.dev/switch/#creating-worktrees">Worktrunk: creating worktrees ↗</a></p>
+  <div class="callout"><strong>If a path or branch already exists:</strong> don't overwrite it. Ask your agent to help inspect it or choose unused names and paths.</div>
+
+  <h2>Match terminal to worktree</h2>
+  <p>Use two idle shell terminals in Rex on that same host. Reuse existing idle terminals if convenient; otherwise create temporary ones. From the original <code>learn-worktrees</code> directory, run the first block in terminal A and the second in terminal B:</p>
+  <pre><code># Terminal A
+cd ../learn-worktrees-agent-a
+pwd
+git status --short --branch</code></pre>
+  <pre><code># Terminal B
+cd ../learn-worktrees-agent-b
+pwd
+git status --short --branch</code></pre>
+  <p>Check that the paths differ and the status lines name <code>practice/agent-a</code> and <code>practice/agent-b</code>, respectively. If either is wrong, stop and correct the directory before launching an agent there. When you later launch an agent, start it from its assigned worktree and give it a distinct task.</p>
+
+  <h2>Check your understanding</h2>
+  <h3>Why check both terminal directories?</h3>
+  <details><summary>To confirm each agent's assigned worktree.</summary><p>Correct. The directory determines which working files the agent starts with.</p></details>
+  <details><summary>To create a separate Git repository.</summary><p>Not quite. The terminals use separate worktrees of the same repository.</p></details>
+  <details><summary>To merge both branches into main.</summary><p>Not quite. Checking directories doesn't merge either branch.</p></details>
+
+  <h2>Clean up</h2>
+  <p>If you opened temporary terminals, first leave the practice directories and close those terminals. From your original repository root, and only if there is no work or file you want to keep in either worktree, run:</p>
+  <pre><code>git -C ../learn-worktrees-agent-a status --short --branch
+git -C ../learn-worktrees-agent-b status --short --branch
+wt remove --foreground --no-hooks --no-delete-branch practice/agent-a practice/agent-b
+git branch -d practice/agent-a practice/agent-b
+git worktree list</code></pre>
+  <p>If you did launch agents, stop them before removing their worktrees. If anything needs preserving or the output is unexpected, stop and ask your agent; don't force removal. <a href="https://worktrunk.dev/remove/">Worktrunk: remove ↗</a></p>
+
+  <h2>Go to the source</h2>
+  <p>Read the <a href="https://www.superlogical.com/rex/docs/reference/cli#common-commands">Rex CLI documentation</a> on terminal working directories and hosts. Ask your agent about your Rex setup or any unexpected output.</p>
+  <footer><a href="0003-create-with-worktrunk.html">Review the Worktrunk workflow</a> · <a href="../reference/0001-worktree-basics.html">Open the quick reference</a></footer>
+</main>
+</body>
+</html>
