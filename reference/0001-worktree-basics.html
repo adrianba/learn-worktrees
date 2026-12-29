@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worktree basics: quick reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="../lessons/0001-what-a-worktree-is.html">← Lesson 01</a></nav>
+  <p class="eyebrow">Quick reference · 01</p>
+  <h1>Worktree basics</h1>
+  <p class="lead">One Git repository; multiple working directories.</p>
+  <h2>Separate vs shared</h2>
+  <p><strong>Per worktree:</strong> working files, current checkout (<code>HEAD</code>), staging area (<code>index</code>).</p>
+  <p><strong>Shared:</strong> repository data, including commits and branch references. By default, Git also shares repository configuration. <a href="https://git-scm.com/docs/git-worktree">Source: Git worktree documentation ↗</a></p>
+  <h2>See existing worktrees</h2>
+  <pre><code>git worktree list</code></pre>
+  <p>Run inside an existing repository. The command lists paths and checked-out branches; it makes no changes. <a href="https://git-scm.com/docs/git-worktree#_commands">Source: Git worktree commands ↗</a></p>
+  <h2>Parallel-agent rule of thumb</h2>
+  <p>Use a separate worktree and branch per agent. A separate worktree does not isolate shared Git data or external services. Commits must be deliberately incorporated into another branch.</p>
+  <h2>Where Worktrunk fits</h2>
+  <p><code>wt</code> manages Git worktrees with convenience commands. Git itself provides the underlying worktree capability. <a href="https://worktrunk.dev/">Source: Worktrunk ↗</a></p>
+  <footer>Return to the <a href="../lessons/0001-what-a-worktree-is.html">lesson</a> for practice and feedback.</footer>
+</main>
+</body>
+</html>

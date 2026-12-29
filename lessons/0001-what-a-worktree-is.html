@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One repository, multiple worktrees</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="../reference/0001-worktree-basics.html">Quick reference</a></nav>
+  <p class="eyebrow">Lesson 01 · About 5 minutes</p>
+  <h1>One repository, multiple worktrees</h1>
+  <p class="lead">Give each agent its own working files, without making a separate clone for every task.</p>
+
+  <h2>The mental model</h2>
+  <p>A <strong>worktree</strong> is a working directory attached to a Git repository. Git can attach several worktrees to the same repository, so you can have different branches checked out at once. Each worktree has its own files, current checkout and staging area; they share repository data, including branch references and commits. <a href="https://git-scm.com/docs/git-worktree#_description">Git documentation ↗</a></p>
+  <div class="diagram" role="img" aria-label="One shared repository linked to two worktrees, one for each agent.">       Shared Git repository
+        /                \
+  Worktree A          Worktree B
+  branch: agent-a     branch: agent-b
+  files for agent A   files for agent B</div>
+  <p>If agent A edits a file in its worktree, agent B's separate working copy doesn't automatically change. A commit from A is available in the shared repository, but B must deliberately incorporate that change into its own branch. <a href="https://git-scm.com/docs/git-worktree#_commands">Git: worktree add ↗</a></p>
+  <div class="callout"><strong>Important boundary.</strong> Worktrees separate working files, not everything an agent can access. They share Git data; tools can also use resources outside either worktree. Give each agent its own branch and coordinate shared resources.</div>
+
+  <h2>Why not just switch branches?</h2>
+  <p>In one working directory, switching branches changes the checkout that all agents using that directory see. With separate worktrees, the agents can work on different branches at the same time. By default, Git prevents the same branch being checked out in two worktrees. <a href="https://git-scm.com/docs/git-worktree#_options">Git: worktree safeguards ↗</a></p>
+  <p><strong>Worktrunk</strong> is a convenience layer for managing these Git worktrees: for example, it can create a worktree and switch to it in one command. It does not replace Git's worktree model. <a href="https://worktrunk.dev/#worktrunk-makes-git-worktrees-as-easy-as-branches">Worktrunk overview ↗</a></p>
+
+  <h2>Try a read-only check</h2>
+  <p>In a terminal whose current directory is an existing Git repository, run:</p>
+  <pre><code>git worktree list</code></pre>
+  <p>Git lists the main worktree first, followed by any linked worktrees, with their paths and checked-out branches or detached state. This command doesn't create or remove anything. Your teaching directory itself is not currently a Git repository. <a href="https://git-scm.com/docs/git-worktree#_commands">Git: worktree list ↗</a></p>
+
+  <h2>Check your understanding</h2>
+  <p>Choose an answer before opening it. Each choice gives immediate feedback.</p>
+  <h3>1. What do two agents in separate worktrees have?</h3>
+  <details><summary>Each agent shares the same files.</summary><p>Not quite. Each worktree has a separate working copy; edits in one don't automatically alter the other's files.</p></details>
+  <details><summary>Each agent has its own files.</summary><p>Correct. Their working files are separate, while Git repository data is shared.</p></details>
+  <details><summary>Each agent has a separate repository.</summary><p>Not quite. Linked worktrees belong to the same repository; separate clones would be separate repositories.</p></details>
+  <h3>2. Agent A edits a file but hasn't committed. Where is that edit?</h3>
+  <details><summary>It appears in every linked worktree.</summary><p>Not quite. The edit is in A's working files, not automatically in B's.</p></details>
+  <details><summary>It appears only after automatic merging.</summary><p>Not quite. Nothing automatically merges this edit into the other worktree.</p></details>
+  <details><summary>It appears only in A's worktree.</summary><p>Correct, assuming the agents edit their own working directories.</p></details>
+
+  <h2>Go to the source</h2>
+  <p>Read the opening description in the <a href="https://git-scm.com/docs/git-worktree#_description">official Git worktree documentation</a>. Then ask your agent any follow-up questions; it is your teacher, and can walk through anything unclear.</p>
+  <footer>Next: create and inspect a worktree, then connect it to an agent workflow. <a href="../reference/0001-worktree-basics.html">Keep the quick reference handy.</a></footer>
+</main>
+</body>
+</html>
