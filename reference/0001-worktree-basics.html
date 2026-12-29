@@ -25,6 +25,7 @@
   <p>Use a separate worktree and branch per agent. A separate worktree does not isolate shared Git data or external services. Commits must be deliberately incorporated into another branch.</p>
   <h2>Where Worktrunk fits</h2>
   <p><code>wt</code> manages Git worktrees with convenience commands. Git itself provides the underlying worktree capability. <a href="https://worktrunk.dev/">Source: Worktrunk ↗</a></p>
+  <p><code>wt switch --create BRANCH</code> creates a branch and worktree; by default the branch starts at the default branch. Use <code>--base @</code> to start from the current checkout instead. <a href="../lessons/0003-create-with-worktrunk.html">Practice in lesson 03</a> · <a href="https://worktrunk.dev/switch/">Source: Worktrunk switch ↗</a></p>
   <footer>Return to the <a href="../lessons/0001-what-a-worktree-is.html">lesson</a> for practice and feedback.</footer>
 </main>
 </body>

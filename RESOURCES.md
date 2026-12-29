@@ -6,6 +6,8 @@
   Authoritative reference for worktree creation, shared and per-worktree state, listing, and removal.
 - [Worktrunk: overview and quick start](https://worktrunk.dev/)
   First-party comparison with native Git and introduction to its worktree-management commands.
+- [Worktrunk: switch](https://worktrunk.dev/switch/) and [remove](https://worktrunk.dev/remove/)
+  Creation, base selection, navigation, and removal behavior for worktrees.
 - [Worktrunk: hooks](https://worktrunk.dev/hook/)
   Worktree lifecycle automation, including which hooks block agent startup.
 - [Rex: CLI commands](https://www.superlogical.com/rex/docs/reference/cli)

@@ -14,7 +14,7 @@ A learning workspace for running parallel AI agents on the same codebase using G
 2. Open `lessons/0001-what-a-worktree-is.html` in a web browser. It includes a short lesson and exercises with feedback. GitHub displays the HTML source rather than the rendered lesson, so open the local file in your browser.
 3. Use the linked [quick reference](reference/0001-worktree-basics.html) for a summary. Ask your AI agent about anything that is unclear.
 
-After the first lesson, continue with `lessons/0002-create-and-inspect.html` to create and inspect a practice worktree.
+After the first lesson, continue with `lessons/0002-create-and-inspect.html` to create and inspect a practice worktree, then `lessons/0003-create-with-worktrunk.html` to do so with Worktrunk.
 
 To continue with an AI teacher, start an agent in this directory and ask it to continue the course using [MISSION.md](MISSION.md) and the existing learning records. If your Copilot CLI has the `teach` skill installed, you can invoke `/teach` to continue. The skill is not included in this repository.
 

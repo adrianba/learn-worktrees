@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a worktree with Worktrunk</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="0002-create-and-inspect.html">← Lesson 02</a> · <a href="../reference/0001-worktree-basics.html">Quick reference</a></nav>
+  <p class="eyebrow">Lesson 03 · About 5 minutes</p>
+  <h1>Create a worktree with Worktrunk</h1>
+  <p class="lead">Use <code>wt</code> to create and find the same kind of Git worktree you made by hand.</p>
+
+  <h2>One more layer, same worktree</h2>
+  <p>Worktrunk manages Git worktrees by branch name. Normally it chooses a path for you and can switch your shell to the new directory. Its default base for a new branch is the default branch; <code>--base @</code> instead selects your current checkout. <a href="https://worktrunk.dev/switch/">Worktrunk: switch ↗</a></p>
+  <p>We'll specify the path for this exercise so the inspection commands are predictable. We'll also use <code>--no-cd</code> to keep your shell in the original directory and <code>--no-hooks</code> to skip configured lifecycle commands. <a href="https://worktrunk.dev/switch/#custom-path">Worktrunk: custom paths ↗</a> · <a href="https://worktrunk.dev/hook/#security">Worktrunk: hooks ↗</a></p>
+
+  <h2>Create and inspect</h2>
+  <p>From the root of your <code>learn-worktrees</code> repository, run:</p>
+  <pre><code>wt switch --create --base @ --path ../learn-worktrees-wt-practice --no-cd --no-hooks practice/worktrunk-lesson
+wt list
+git worktree list
+git -C ../learn-worktrees-wt-practice status --short --branch</code></pre>
+  <p>You should see the new branch in Worktrunk's list and the same worktree in Git's list. The last command checks the branch in its directory. Since <code>--no-cd</code> was specified, your shell stays in the original directory. <a href="https://worktrunk.dev/switch/#creating-worktrees">Worktrunk: creating worktrees ↗</a></p>
+  <div class="callout"><strong>If the branch or path already exists:</strong> don't delete or overwrite it. Ask your agent to help inspect it or choose another unused name and path.</div>
+
+  <h2>Check your understanding</h2>
+  <h3>What does Worktrunk create here?</h3>
+  <details><summary>It creates a separate Git worktree.</summary><p>Correct. The directory is a Git worktree on the new branch, so Git can list it too.</p></details>
+  <details><summary>It creates a separate Git repository.</summary><p>Not quite. The worktree remains linked to the existing repository.</p></details>
+  <details><summary>It changes the existing checkout branch.</summary><p>Not quite. The new branch is checked out in a separate directory; the original checkout stays on its branch.</p></details>
+
+  <h2>Clean up</h2>
+  <p>When you've finished inspecting the practice worktree, and only if you haven't added work you want to keep, run these from the original repository root:</p>
+  <pre><code>git -C ../learn-worktrees-wt-practice status --short --branch
+wt remove --foreground --no-hooks --no-delete-branch practice/worktrunk-lesson
+git branch -d practice/worktrunk-lesson
+git worktree list</code></pre>
+  <p>Check for changes and files you want to keep before removal; if unsure, stop and ask your agent. Here <code>--foreground</code> waits for removal, while <code>--no-delete-branch</code> leaves the branch for Git's safe <code>-d</code> deletion. Don't force removal. <a href="https://worktrunk.dev/remove/">Worktrunk: remove ↗</a></p>
+
+  <h2>Go to the source</h2>
+  <p>Read the <a href="https://worktrunk.dev/switch/#creating-worktrees">Worktrunk switch documentation</a> to see what the usual command does without this exercise's options. Ask your agent about any unfamiliar option or unexpected output.</p>
+  <footer><a href="0002-create-and-inspect.html">Review the Git version</a> · <a href="../reference/0001-worktree-basics.html">Open the quick reference</a></footer>
+</main>
+</body>
+</html>
