@@ -18,6 +18,9 @@
   <h2>See existing worktrees</h2>
   <pre><code>git worktree list</code></pre>
   <p>Run inside an existing repository. The command lists paths and checked-out branches; it makes no changes. <a href="https://git-scm.com/docs/git-worktree#_commands">Source: Git worktree commands ↗</a></p>
+  <h2>Create a worktree and branch</h2>
+  <pre><code>git worktree add -b BRANCH PATH HEAD</code></pre>
+  <p>Creates <code>BRANCH</code> at the current commit and checks it out in the new <code>PATH</code>. Uncommitted edits aren't copied. <a href="../lessons/0002-create-and-inspect.html">Practice in lesson 02</a> · <a href="https://git-scm.com/docs/git-worktree#_options">Source: Git worktree options ↗</a></p>
   <h2>Parallel-agent rule of thumb</h2>
   <p>Use a separate worktree and branch per agent. A separate worktree does not isolate shared Git data or external services. Commits must be deliberately incorporated into another branch.</p>
   <h2>Where Worktrunk fits</h2>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create and inspect a worktree</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="0001-what-a-worktree-is.html">← Lesson 01</a> · <a href="../reference/0001-worktree-basics.html">Quick reference</a></nav>
+  <p class="eyebrow">Lesson 02 · About 5 minutes</p>
+  <h1>Create and inspect a worktree</h1>
+  <p class="lead">Make a second working directory and see its branch alongside your existing one.</p>
+
+  <h2>First, predict</h2>
+  <p>You are about to create a worktree from the current commit. Will uncommitted changes in your original directory be copied into it? Think of your answer before opening the explanation.</p>
+  <details><summary>Check your prediction</summary><p>No. The new worktree is checked out from a commit; uncommitted edits in the original working directory aren't part of that commit. <a href="https://git-scm.com/docs/git-worktree#_commands">Git: worktree add ↗</a></p></details>
+
+  <h2>Create a practice worktree</h2>
+  <p>In a terminal, change into the root of your <code>learn-worktrees</code> repository. First check where you are and which worktrees already exist:</p>
+  <pre><code>git status --short --branch
+git worktree list</code></pre>
+  <p>Now run:</p>
+  <pre><code>git worktree add -b practice/worktree-lesson ../learn-worktrees-practice HEAD</code></pre>
+  <p>This creates a branch named <code>practice/worktree-lesson</code> starting at your current commit (<code>HEAD</code>), then checks it out in the sibling directory <code>../learn-worktrees-practice</code>. Your original checkout stays where it is. <a href="https://git-scm.com/docs/git-worktree#_options">Git: add and <code>-b</code> ↗</a></p>
+  <div class="callout"><strong>If Git reports that the branch or directory already exists:</strong> don't delete or overwrite it. Ask your agent to help you inspect it or choose a different unused branch name and path.</div>
+
+  <h2>Inspect the result</h2>
+  <pre><code>git worktree list
+git status --short --branch
+git -C ../learn-worktrees-practice status --short --branch</code></pre>
+  <p>You should see two worktree paths in the list. The status commands identify the branch in each directory; the second should show <code>practice/worktree-lesson</code>. The first still shows your original branch. If you already had other worktrees, those appear in the list too. <a href="https://git-scm.com/docs/git-worktree#_commands">Git: worktree list ↗</a></p>
+
+  <h2>Check your understanding</h2>
+  <p>Choose before opening an answer.</p>
+  <h3>What did the create command add?</h3>
+  <details><summary>A new repository and separate clone.</summary><p>Not quite. The new directory is linked to the existing repository; it isn't a clone.</p></details>
+  <details><summary>A new branch and separate worktree.</summary><p>Correct. The branch and its working directory give a future agent its own place to work.</p></details>
+  <details><summary>A new branch and shared directory.</summary><p>Not quite. The branch is new, but the worktree is a separate directory.</p></details>
+
+  <h2>Clean up the practice worktree</h2>
+  <p>When you've finished inspecting it, and only if you haven't added work you want to keep, run these from the original repository root:</p>
+  <pre><code>git -C ../learn-worktrees-practice status --short --branch
+git worktree remove ../learn-worktrees-practice
+git branch -d practice/worktree-lesson
+git worktree list</code></pre>
+  <p>The status check lets you inspect changes before removal. If the worktree has changes or untracked files, stop and ask your agent for help preserving them; don't force removal. The branch-deletion command uses Git's safe <code>-d</code> option, not force deletion. <a href="https://git-scm.com/docs/git-worktree#_commands">Git: worktree remove ↗</a> · <a href="https://git-scm.com/docs/git-branch#Documentation/git-branch.txt--d">Git: branch deletion ↗</a></p>
+
+  <h2>Go to the source</h2>
+  <p>Read the <a href="https://git-scm.com/docs/git-worktree#_commands">commands section of Git's worktree documentation</a>, especially <code>add</code>, <code>list</code>, and <code>remove</code>. Ask your agent about anything unclear or any unexpected output.</p>
+  <footer><a href="0001-what-a-worktree-is.html">Review the mental model</a> · <a href="../reference/0001-worktree-basics.html">Open the quick reference</a></footer>
+</main>
+</body>
+</html>
