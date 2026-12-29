@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a Rex worktree layout</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="0005-shared-services.html">← Lesson 05</a> · <a href="../reference/0001-worktree-basics.html">Quick reference</a></nav>
+  <p class="eyebrow">Lesson 06 · About 5 minutes</p>
+  <h1>Choose a Rex worktree layout</h1>
+  <p class="lead">Decide what the optional Rex integration would add before installing or configuring it.</p>
+
+  <h2>Which tool does what?</h2>
+  <p><strong>Git</strong> provides worktrees. <strong>Worktrunk</strong> manages them. <strong>Rex</strong> provides terminals and sessions. The optional <strong>rex-worktrunk</strong> plugin connects Worktrunk's worktree picker to Rex, opening or selecting a corresponding session or tab. It doesn't provide the worktree isolation itself. <a href="https://git-scm.com/docs/git-worktree">Git ↗</a> · <a href="https://worktrunk.dev/">Worktrunk ↗</a> · <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/README.md#features">Plugin features ↗</a></p>
+
+  <h2>Three layouts</h2>
+  <p>The plugin documents these choices for newly opened worktrees:</p>
+  <ul>
+    <li><code>group = "session"</code> (the default): a Rex session per worktree.</li>
+    <li><code>group = "tab"</code>: a tab per worktree in the repository's session.</li>
+    <li><code>group = "current-tab"</code>: a tab per worktree in the session you're picking from.</li>
+  </ul>
+  <p>Existing mappings keep their session or tab when the group setting changes. The plugin's default layout opens a shell, not an AI agent. <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/README.md#options">Plugin options ↗</a> · <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/init.lua#L588-L605">Default layout source ↗</a></p>
+  <div class="callout"><strong>Why consider it?</strong> If creating and revisiting worktree terminals manually feels repetitive, the plugin's picker may be useful. If the manual workflow is already comfortable, you don't need it for worktrees to work.</div>
+
+  <h2>Check your understanding</h2>
+  <h3>You want newly opened worktrees as tabs in the session you're using. Which layout fits?</h3>
+  <details><summary>A worktree tab in another session.</summary><p>Not this one. Look for the option that targets the current session.</p></details>
+  <details><summary>A worktree tab on another server.</summary><p>Not this one. The group options describe Rex session or tab grouping, not host selection.</p></details>
+  <details><summary>A worktree tab in current session.</summary><p>Correct: <code>group = "current-tab"</code> is the documented fit for newly opened worktrees selected from the current session.</p></details>
+
+  <h2>Before trying the plugin</h2>
+  <p>The plugin requires Worktrunk, <code>jq</code>, and sometimes <code>fzf</code>; creating or removing worktrees through it requires Rex Remote Control. Its default base for new branches is the current branch, which differs from Worktrunk's default. Check the <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/README.md#install">installation</a> and <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/README.md#options">options</a> before changing your setup. We haven't tested it in your Rex environment.</p>
+  <p>For more detail, read the <a href="https://github.com/haxybaxy/rex-worktrunk/blob/a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0/README.md">plugin README</a> and ask your agent to help assess your setup or explain any option.</p>
+  <footer><a href="0005-shared-services.html">Review shared services</a> · <a href="../reference/0001-worktree-basics.html">Open the quick reference</a></footer>
+</main>
+</body>
+</html>

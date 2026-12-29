@@ -16,6 +16,8 @@ A learning workspace for running parallel AI agents on the same codebase using G
 
 After the first lesson, continue with `lessons/0002-create-and-inspect.html` to create and inspect a practice worktree, then `lessons/0003-create-with-worktrunk.html` to do so with Worktrunk.
 Next, `lessons/0004-worktrees-in-rex.html` walks through matching separate Rex terminals to separate worktrees.
+`lessons/0005-shared-services.html` covers coordinating services that worktrees don't isolate.
+`lessons/0006-rex-worktrunk-options.html` compares Rex layouts and the optional rex-worktrunk integration.
 
 To continue with an AI teacher, start an agent in this directory and ask it to continue the course using [MISSION.md](MISSION.md) and the existing learning records. If your Copilot CLI has the `teach` skill installed, you can invoke `/teach` to continue. The skill is not included in this repository.
 

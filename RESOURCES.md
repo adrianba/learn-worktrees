@@ -10,6 +10,8 @@
   Creation, base selection, navigation, and removal behavior for worktrees.
 - [Worktrunk: hooks](https://worktrunk.dev/hook/)
   Worktree lifecycle automation, including which hooks block agent startup.
+- [Worktrunk: per-worktree services](https://worktrunk.dev/tips-patterns/#per-worktree-services)
+  Examples for assigning separate development-server ports and databases.
 - [Rex: CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
   Starting terminals or commands in a chosen directory, session, or host.
 - [Rex: session restore](https://www.superlogical.com/rex/docs/features/session-restore)

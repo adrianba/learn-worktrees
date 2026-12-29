@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worktrees don't isolate services</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav><a href="0004-worktrees-in-rex.html">← Lesson 04</a> · <a href="../reference/0001-worktree-basics.html">Quick reference</a></nav>
+  <p class="eyebrow">Lesson 05 · About 5 minutes</p>
+  <h1>Worktrees don't isolate services</h1>
+  <p class="lead">Separate files are a good start. Parallel agents may still share a port or database.</p>
+
+  <h2>One host, shared resources</h2>
+  <p>Imagine two agents in separate worktrees on the same host. Each starts a web server on <code>127.0.0.1:8000</code>. Their directories differ, but the address and port are the same; the servers can collide. Similarly, two worktrees can point at the same database. Worktrunk documents patterns for giving worktrees distinct server ports and databases. <a href="https://worktrunk.dev/tips-patterns/#per-worktree-services">Worktrunk: per-worktree services ↗</a></p>
+  <div class="diagram" role="img" aria-label="Two worktrees on one host can both attempt to use the same local port or database.">worktree A ─┐
+            ├─→ same host: port 8000 / database
+worktree B ─┘</div>
+  <div class="callout"><strong>Before starting both agents:</strong> decide whether they need servers or databases, and whether those resources should be separate. Different worktree paths alone don't make that decision for you.</div>
+
+  <h2>Make a tiny resource map</h2>
+  <p>For a real parallel task, write down the host, worktree path, branch, server address and database for each agent. Mark a resource <em>not needed</em> or <em>unknown</em> rather than assuming it is isolated. Resolve unknowns before either agent starts a service or changes shared data.</p>
+  <p>For example, two servers might use <code>127.0.0.1:8001</code> and <code>127.0.0.1:8002</code> on the same host, if those ports are available. Separate databases may also be appropriate; choose the arrangement for the actual project. The <a href="https://worktrunk.dev/tips-patterns/#database-per-worktree">Worktrunk database example</a> shows one way to provision per-worktree databases.</p>
+
+  <h2>Check your understanding</h2>
+  <h3>Two agents need local servers on the same host. What helps avoid a port collision?</h3>
+  <details><summary>Give each server a different branch.</summary><p>Not quite. A branch doesn't reserve or change a network port.</p></details>
+  <details><summary>Put each server in separate worktrees.</summary><p>Not enough. Separate directories don't automatically assign distinct ports.</p></details>
+  <details><summary>Assign each server a different port.</summary><p>Correct. Choose available ports and configure each server to use its assigned port.</p></details>
+  <h3>Both agents use the same database. What should you assume?</h3>
+  <details><summary>Both agents can affect shared data.</summary><p>Correct. Decide whether sharing is intended or whether each needs its own database.</p></details>
+  <details><summary>Both agents have isolated database copies.</summary><p>Not quite. Separate worktrees don't automatically create separate databases.</p></details>
+  <details><summary>Both agents automatically use read-only access.</summary><p>Not quite. The worktree arrangement doesn't determine database permissions.</p></details>
+
+  <h2>Go to the source</h2>
+  <p>Read <a href="https://worktrunk.dev/tips-patterns/#per-worktree-services">Worktrunk's per-worktree services examples</a>. Ask your agent to help identify the shared resources in your actual project; don't assume its example ports or database setup fit your environment.</p>
+  <footer><a href="0004-worktrees-in-rex.html">Review the Rex setup</a> · Next: <a href="0006-rex-worktrunk-options.html">choose a Rex worktree layout</a> · <a href="../reference/0001-worktree-basics.html">Open the quick reference</a></footer>
+</main>
+</body>
+</html>
